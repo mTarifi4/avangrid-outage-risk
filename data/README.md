@@ -1,34 +1,21 @@
 # Data
 
-Avangrid provided this data for the capstone, and it belongs to Avangrid. Keep the repository private and don't
-redistribute the files. The repository's MIT license covers the code only, not this data.
+Avangrid provided the data for this capstone, and it belongs to Avangrid, so it isn't included in this repository.
+The repository's MIT license covers the code only.
 
-## Committed files
+To run the notebooks, dashboards and figure script, put these files in this folder:
 
-| File | Rows | Contents |
-| --- | ---: | --- |
-| `cmp.csv` | 4,581 | Outages for Central Maine Power (Maine) |
-| `nyseg.csv` | 3,403 | Outages for New York State Electric & Gas (New York) |
-| `rge.csv` | 1,180 | Outages for Rochester Gas and Electric (New York) |
-| `ui.csv` | 1,989 | Outages for United Illuminating (Connecticut) |
-| `outage_parsed.csv` | 153,342 | All outages for the four utilities, January 2020 to September 2023 |
+| File | Contents | Used by |
+| --- | --- | --- |
+| `cmp.csv`, `nyseg.csv`, `rge.csv`, `ui.csv` | Outages for each utility from 2018 onward, mostly bird contacts | `scripts/make_figures.py` |
+| `Outages01012020through09012023.csv` | The raw export of all outages, January 2020 to September 2023 | `notebooks/outage_parser.ipynb` |
+| `outage_parsed.csv` | The cleaned outages, written by `notebooks/outage_parser.ipynb` | `dashboard/outage_dashboard.py` |
+| `outages_cleaned.csv` | Bird-contact outages prepared for the spatial analysis | `notebooks/risk_analysis.ipynb` |
+| `confirmed_osprey_nests.csv` | Confirmed osprey nest locations | `notebooks/risk_analysis.ipynb`, `dashboard/nest_map.py` |
+| `map_NY_CT.geojson` | Water features for New York and Connecticut | `notebooks/risk_analysis.ipynb` |
+| `outages_clustered_numeric.csv` | Outages with their mixture-model cluster and probability | `notebooks/risk_analysis.ipynb` |
+| `Osprey Data, Confirmed Nests as of 8.2.2023.xlsx` | Avangrid's osprey nest survey | `dashboard/nest_map.py` |
 
-The four utility files cover 2018 onward and share the columns `CauseDesc`, `Division`, `OPCO` (the operating
-company), `faultlatitude` and `faultlongitude`. About 98% of their rows are bird contacts; the rest are foreign
-objects, other animals and similar causes.
-
-`outage_parsed.csv` has the columns `Mod_PSC_Cause`, `faultlatitude`, `faultlongitude`, `OPCO` and `YYYYMM`. It is
-written by `notebooks/outage_parser.ipynb` and read by `dashboard/outage_dashboard.py`.
-
-## Inputs that are not committed
-
-Put these files in this folder to run the notebooks and the nest map:
-
-| File | Used by |
-| --- | --- |
-| `Outages01012020through09012023.csv` | `notebooks/outage_parser.ipynb` (the raw outage export) |
-| `outages_cleaned.csv` | `notebooks/risk_analysis.ipynb` |
-| `confirmed_osprey_nests.csv` | `notebooks/risk_analysis.ipynb`, `dashboard/nest_map.py` |
-| `map_NY_CT.geojson` | `notebooks/risk_analysis.ipynb` (water features for New York and Connecticut) |
-| `outages_clustered_numeric.csv` | `notebooks/risk_analysis.ipynb` |
-| `Osprey Data, Confirmed Nests as of 8.2.2023.xlsx` | `dashboard/nest_map.py` |
+The per-utility files have the columns `CauseDesc`, `Division`, `OPCO` (the operating company), `faultlatitude`
+and `faultlongitude`. `outage_parsed.csv` has `Mod_PSC_Cause`, `faultlatitude`, `faultlongitude`, `OPCO` and
+`YYYYMM`.

@@ -50,7 +50,8 @@ within its own utility. `scripts/make_figures.py` regenerates them.
 
 ## Run it
 
-Needs Python 3.10 or newer. Put the inputs listed in [`data/README.md`](data/README.md) into `data/` first.
+Needs Python 3.10 or newer. Avangrid's data isn't included in this repository: put the files listed in
+[`data/README.md`](data/README.md) into `data/` first.
 
 ```sh
 pip install -r requirements.txt
@@ -67,7 +68,7 @@ jupyter notebook notebooks/risk_analysis.ipynb
 | `notebooks/outage_parser.ipynb` | Cleans the raw outage export into `data/outage_parsed.csv` |
 | `dashboard/outage_dashboard.py` | Streamlit explorer for all outages |
 | `dashboard/nest_map.py` | Streamlit map of outages and confirmed nests |
-| `data/` | Avangrid's outage data; see [`data/README.md`](data/README.md) |
+| `data/` | Where Avangrid's data goes (not included); see [`data/README.md`](data/README.md) |
 | `docs/` | The figures in this README |
 | `scripts/make_figures.py` | Regenerates the figures |
 

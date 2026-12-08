@@ -6,3 +6,7 @@ __pycache__/
 
 # Maps the notebooks write.
 notebooks/*.html
+
+# Avangrid's data stays out of this repository; see data/README.md.
+data/*
+!data/README.md
